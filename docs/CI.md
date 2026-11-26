@@ -47,9 +47,17 @@ accounted for if an earlier gate fails.
 
 The explicit npm audit has bounded network retries/timeouts and remains
 mandatory. Disabling npm ci's duplicate automatic audit does not bypass the
-separate gate. Network failure fails the run. Vite is now locked to 8.3.5
-within its existing declared compatibility range; other range migrations
-remain separate scope.
+separate gate. Network failure fails the run. The November 26 CI repair locks
+Vite to 8.4.0 and `@types/node` to 26.6.11 within their existing declared
+compatibility ranges. Three.js, TypeScript and Vitest range migrations remain
+separate scope.
+
+The repair passed all 50 navigation tests, the TypeScript/Vite build directed
+to `artifacts/jenkins-repair-20261126/navigation-build`, the high/critical npm
+audit (zero vulnerabilities), and the compatible-update check. The existing
+asset-snapshot guard confirms accepted runtime assets were unchanged. These
+local checks are separate from the numbered, exact-commit Jenkins run; no
+installer, installed app or public release is changed by this repair.
 
 Jenkins publishes actual navigation test cases plus clearly named aggregate
 contract-gate results. Console self-tests are not presented as invented
