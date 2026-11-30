@@ -675,6 +675,8 @@ internal sealed class SolarSystemView : Grid, IDisposable
             // Fictional 1,000 km diameter is illustrative, but uses the same conversion.
             if(TrueScale&&body.Id=="SolGate")return 500/SolarEphemeris.AuKm/32*Scale*zoom;
             if(body.Id=="SolGate"&&body.Id==selected&&!DeckOverview)return Math.Clamp(Math.Min(ActualWidth,ActualHeight)*.20,28,130);
+            if (body.Id == "Tycho" && body.Id == selected && !DeckOverview)
+                return Math.Min(135, Math.Min(ActualWidth, ActualHeight) * Math.Clamp(.28 * Math.Sqrt(zoom / 3.8), .10, .37));
             double radius = Math.Clamp(body.Size * Math.Pow(zoom, .55), 2, 29);
             if (body.Id == selected && body.Id != "Sun" && !DeckOverview) radius = Math.Max(radius, Math.Min(32, Math.Min(ActualWidth, ActualHeight) * .16));
             if (body.Parent is not null && body.Id != selected && body.Parent != selected && zoom < 1.8) radius = Math.Min(radius, 2.5);
@@ -719,6 +721,7 @@ internal sealed class SolarSystemView : Grid, IDisposable
                 var matrix = Matrix3D.Identity;
                 double extent = radius * modelExtents[body.Id];
                 bool visible = IntersectsView(p, extent) && (body.Id=="SolGate"?radius>=8:!TrueScale || body.Station || radius >= 1);
+                if (body.Id == "Tycho" && selected != "Tycho") visible = false;
                 if (!visible)
                 {
                     // A zero-scale model still costs scene traversal. Detach it until its mesh is visible again.
@@ -745,9 +748,12 @@ internal sealed class SolarSystemView : Grid, IDisposable
                 }
                 else
                 {
-                    double pitch=body.Id=="Tycho"?40:body.Id=="Medina"?-18:0;
+                    bool inspectTycho = body.Id == "Tycho" && selected == "Tycho";
+                    double pitch = body.Id == "Tycho" ? -74 + (inspectTycho ? (tilt - .35) * 185 : 0) : body.Id == "Medina" ? -18 : 0;
+                    double angle = inspectTycho ? -14 + (yaw + .24) * 180 / Math.PI
+                        : body.Station ? -25 + Math.Sin(time * .08) * 8 : 35 + time * 2;
                     matrix.Rotate(new Quaternion(new Vector3D(1,0,0),pitch));
-                    matrix.Rotate(new Quaternion(new Vector3D(0,1,0),body.Station?-25+Math.Sin(time*.08)*8:35+time*2));
+                    matrix.Rotate(new Quaternion(new Vector3D(0,1,0),angle));
                 }
                 if (body.Id == "Earth")
                 {
@@ -975,6 +981,7 @@ internal sealed class SolarSystemView : Grid, IDisposable
                 }
             }
             if (TrueScale && !body.Station && r < 1.5) dc.DrawEllipse(body.Id=="Sun"?SunWhite:markerInk[body.Id], null, p,body.Id=="Sun"?2.5:1.8,body.Id=="Sun"?2.5:1.8);
+            if (body.Id == "Tycho" && !active) dc.DrawEllipse(markerInk[body.Id], null, p, 2.5, 2.5);
             if (body.Id == "SolGate")
             {
                 if(r<8)dc.DrawEllipse(null,active?Highlight:OrbitBright,p,4,4);

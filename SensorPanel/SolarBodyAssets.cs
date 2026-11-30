@@ -26,7 +26,8 @@ internal static class SolarBodyAssets
             sources.TryAdd(SolarGateModel.AssetPath,SolarGateModel.PackedHash);return gate;
         }
         var model = new Model3DGroup();
-        if (id is "Eros" or "Phoebe" or "Tycho" or "Medina")
+        if (id == "Tycho") model = TychoStationModel.Build();
+        else if (id is "Eros" or "Phoebe" or "Medina")
             Packed(model, id.ToLowerInvariant(), id == "Eros" ? 8.4 : 1);
         else
         {
@@ -189,6 +190,6 @@ internal static class SolarBodyAssets
                 throw new InvalidOperationException("A solar asset exceeds the native render budget.");
         if (!sources.ContainsKey("textures/earth_night.jpg") || !sources.ContainsKey("textures/earth.jpg") || !sources.ContainsKey("textures/saturn_ring.png") || !sources.ContainsKey("models/eros.fnm") || cache.Count != 20)
             throw new InvalidOperationException("The schematic is missing its detailed assets.");
-        return new { NativeModels = cache.Count, SourceFiles = sources, OriginalErosTriangles = cache["Eros"].Children.OfType<GeometryModel3D>().Sum(m => ((MeshGeometry3D)m.Geometry).TriangleIndices.Count / 3), Source = "Belter Charts ba86075477fc529294a5e51cb4e1b0d183ff893a", StationGeometry = "Original Tycho/Medina; accepted Sol Ring v3 native material adaptation", SolRingTriangles=cache["SolGate"].Children.OfType<GeometryModel3D>().Sum(m=>((MeshGeometry3D)m.Geometry).TriangleIndices.Count/3) };
+        return new { NativeModels = cache.Count, SourceFiles = sources, OriginalErosTriangles = cache["Eros"].Children.OfType<GeometryModel3D>().Sum(m => ((MeshGeometry3D)m.Geometry).TriangleIndices.Count / 3), Source = "Belter Charts ba86075477fc529294a5e51cb4e1b0d183ff893a", StationGeometry = "Original native Tycho shipyard, legacy Medina inset, accepted Sol Ring v3 native material adaptation", SolRingTriangles=cache["SolGate"].Children.OfType<GeometryModel3D>().Sum(m=>((MeshGeometry3D)m.Geometry).TriangleIndices.Count/3) };
     }
 }

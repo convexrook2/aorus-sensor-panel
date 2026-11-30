@@ -113,12 +113,14 @@ internal sealed partial class ShipPanel
         heading.LineHeight = narrow ? 22 : 39;
         heading.LineStackingStrategy = LineStackingStrategy.BlockLineHeight;
         heading.ToolTip = vessel.Name;
+        heading.Measure(new Size(sidebar.Width - 12, double.PositiveInfinity));
+        bool wraps = heading.DesiredSize.Height > heading.LineHeight;
         Put(this, heading, new(sidebar.X+4, sidebar.Y+27, sidebar.Width-12, narrow ? 53 : 82));
 
         string roleText = vessel.Id == "Scirocco" ? "Flight operations" : OpenDeckCaption(vessel.Role);
         var role = Label(roleText, narrow ? 10 : 14, theme.Muted);
         role.ToolTip = vessel.Role;
-        double roleY = narrow ? 80 : title.Contains('\n') ? 111 : 80;
+        double roleY = !narrow && wraps ? 111 : 80;
         Put(this, role, new(sidebar.X+4, sidebar.Y+roleY, sidebar.Width-12, 21));
         if (!narrow)
             Put(this, new Border { Background = theme.Divider, Opacity = .62, IsHitTestVisible = false },

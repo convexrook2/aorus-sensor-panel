@@ -114,8 +114,13 @@ while covered. See [the Season 3 Ring Space frames](https://expanse.fandom.com/w
 [the Ring Space production artist](https://slesaint.artstation.com/projects/DA8BXy),
 and [Green Ronin's licensed setting notes](https://greenronin.com/blog/2021/12/07/beyond-the-ring/).
 
-Tycho and the legacy Medina inset reuse panel detail geometry from
-`NavigationWeb/src/models.ts`. An offline exporter retains their faces and colours.
+The native Tycho model has a broad industrial docking belt, deep blue hull,
+raised shipyard platform and a long antenna on the opposite pole. The model
+follows the aired Season 5 silhouette. See
+[Kelvin Tam's production portfolio](https://kelvintam.artstation.com/projects/n0E9B4)
+and [SYFY's wide view of Tycho and the Nauvoo](https://www.syfy.com/blogs/the-expanse-explore-the-solar-systems-biggest-space-station).
+Selecting Tycho enlarges it for inspection. Drag to change the viewing angle.
+The legacy Medina inset reuses detail geometry from `NavigationWeb/src/models.ts`.
 The earlier exported gate mesh remains preserved for reference. The active map now
 loads the accepted Sol Ring v3 source from `FleetViewer/models/SolRing.glb.gz`
 only when its projected radius reaches eight pixels. It retains all 282,272

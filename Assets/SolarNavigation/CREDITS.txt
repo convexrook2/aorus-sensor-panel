@@ -31,10 +31,17 @@ Terrestrial atmosphere colours follow Belter; native rims retain readability.
 Packed vertex colours use face averages
 in a native palette; the procedural web regolith shader is not reproduced.
 
-Tycho, Medina and Sol gate: retained original panel detail geometry, exported
+Legacy Medina and Sol gate: original panel detail geometry, exported
 offline from NavigationWeb/src/models.ts. Three.js supplies the offline geometry
 tools (MIT; three-LICENSE.txt). No paid, noncommercial-only or production-show
 station mesh is bundled. The owner's Razorback v2 is a separate credited asset.
+
+Native Tycho Station is an original model based on North Front production
+art and the aired exterior in Exodus (Season 5, Episode 1).
+Rocket Science VFX artist Kelvin Tam's Tycho Station production portfolio:
+https://kelvintam.artstation.com/projects/n0E9B4
+SYFY's wide view of Tycho and the Nauvoo:
+https://www.syfy.com/blogs/the-expanse-explore-the-solar-systems-biggest-space-station
 
 SCHEMATIC mode enlarges bodies and compresses orbital spacing for clarity.
 TRUE SCALE uses physical radii and NASA/JPL Horizons geometric vectors in AU.
