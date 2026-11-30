@@ -65,6 +65,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Accepted Donnager/Agatha source, model, lights, drives or portrait identity failed.' }
     & $PythonExecutable .\tools\Check-MedinaAdoption.py
     if ($LASTEXITCODE -ne 0) { throw 'Accepted Medina V4 model, lights, drives or portrait identity failed.' }
+    & $PythonExecutable .\tools\Check-RazorbackAdoption.py
+    if ($LASTEXITCODE -ne 0) { throw 'Accepted Razorback V5 model, lights, plume or portrait identity failed.' }
     node .\tools\Check-KnightPlumes.mjs
     if ($LASTEXITCODE -ne 0) { throw 'Knight fitted plume registration/lighting checks failed.' }
     node .\tools\Check-FleetPlumes.mjs

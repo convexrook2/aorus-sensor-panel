@@ -7,8 +7,9 @@ Gzip is lossless; source SHA-256 is checked again after decompression.
 Pella: Geometry: Martin Taichl (@Martin), CC BY 4.0. Measured coating reference: Jakub.Vildomec MCRN Tachi / Rocinante fan model, CC BY 4.0. Adapted for this project.
 https://www.printables.com/model/468982-raptor-class-light-cruiser-from-the-expanse
 
-Razorback: Owner-supplied model, revised for this project against the existing blueprint; reference Ryan Begemann / Mallacore.
-https://rjb-mallacore.artstation.com/projects/o2QJBq
+Razorback V5: Lionel Savoca / Printables 478518 / CC BY-SA 4.0 · X890 adaptation of the geometry and paint assignments.
+https://www.printables.com/model/478518-razorback-from-the-expanse-tv-show-130-scale-adapt
+https://creativecommons.org/licenses/by-sa/4.0/
 
 BashiBazouk: Authored for this project; production reference Lee Fitzgerald / North Front Studio.
 https://www.artstation.com/artwork/xYGE4O

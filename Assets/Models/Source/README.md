@@ -1,16 +1,14 @@
-# Razorback source model
+# Razorback V5 source
 
-`Razorback_Blueprint_v2.glb` is the owner-supplied Razorback revised against the
-project's existing orthographic blueprint. Its SHA-256 is
-`e943a21e54606b991ffc76c98444414debc5905b58a5dd61e5019fbf469dbae3`.
+ROOK accepted V5 for Fleet Studio and Sensor Panel on November 29, 2026.
+Razorback V5 adapts Lionel Savoca's print geometry and paint layout.
+The editable Blender file and exact lossless GLB are in `Razorback-v5`.
 
-The editable builder, original v1 and standalone comparison remain in the owner's
-Razorback v2 delivery ZIP and working artifacts. This GLB is the source for the
-bundled native asset; it is not copied into the installed runtime separately.
+The model has 1,105,329 rendered triangles, 15 source lights and one
+registered drive plume. Both catalogues use GLB SHA-256
+`e9f760f2cefe8d2cbe95e201da01713d851213bc53349dcd5a8889191167aa47`.
+Sensor Panel's fallback portrait is generated from that same export.
 
-Rebuild from the repository root with Python and NumPy:
-
-    python tools/Convert-HoloScene.py Assets/Models/Source/Razorback_Blueprint_v2.glb Assets/Models/Razorback.ship 150000 FX
-
-The final `FX` argument excludes the optional drive glow for the idle model. No
-geometry reduction is needed. See `../ATTRIBUTION.txt` for source and rights notes.
+The V5 model adaptation is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+See [Lionel Savoca's original model](https://www.printables.com/model/478518-razorback-from-the-expanse-tv-show-130-scale-adapt)
+and [model credits](../ATTRIBUTION.txt).

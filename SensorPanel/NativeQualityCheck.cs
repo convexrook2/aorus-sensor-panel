@@ -147,14 +147,17 @@ internal sealed partial class PanelWindow
         static void CheckExhaust(JsonElement renderer)
         {
             string? id=renderer.GetProperty("id").GetString();
-            if(id is not ("Arboghast" or "Knight" or "Pella" or "Scirocco" or "Guanshiyin" or "Donnager" or "AgathaKing" or "Medina"))return;
-            int drives=id switch { "Guanshiyin"=>1,"Knight"=>3,"AgathaKing"=>6,"Medina"=>8,_=>4 },lamps=id switch { "Guanshiyin"=>31,"Knight"=>17,"Pella"=>34,"Scirocco"=>14,"Donnager"=>64,"AgathaKing"=>54,"Medina"=>20,_=>8 };
+            if(id is not ("Arboghast" or "Knight" or "Pella" or "Scirocco" or "Guanshiyin" or "Donnager" or "AgathaKing" or "Medina" or "Razorback"))return;
+            int drives=id switch { "Guanshiyin" or "Razorback"=>1,"Knight"=>3,"AgathaKing"=>6,"Medina"=>8,_=>4 },lamps=id switch { "Guanshiyin"=>31,"Knight"=>17,"Pella"=>34,"Scirocco"=>14,"Donnager"=>64,"AgathaKing"=>54,"Medina"=>20,"Razorback"=>15,_=>8 };
             if(id=="Guanshiyin"&&(renderer.GetProperty("sourceSha256").GetString()!="1a5ec3894f687c5effbb58808224639e8ce6539dc290625c79d67f681615a017"
                 ||renderer.GetProperty("triangles").GetInt32()!=3174446||renderer.GetProperty("sourceAreaLights").GetInt32()!=31))
                 throw new InvalidOperationException("Guanshiyin must use the owner-complete103B model with all31 restored rectangular source lights.");
             if(id=="Medina"&&(renderer.GetProperty("sourceSha256").GetString()!="770578ca43f2f8cf72690578b2d595dfb2fe510b505984ac5acfd64003587b6d"
                 ||renderer.GetProperty("triangles").GetInt32()!=132587))
                 throw new InvalidOperationException("Medina must use the exact accepted V4 model.");
+            if(id=="Razorback"&&(renderer.GetProperty("sourceSha256").GetString()!="e9f760f2cefe8d2cbe95e201da01713d851213bc53349dcd5a8889191167aa47"
+                ||renderer.GetProperty("triangles").GetInt32()!=1105329))
+                throw new InvalidOperationException("Razorback must use the exact accepted V5 model.");
             var effect=renderer.GetProperty("engineEffects");
             if(effect.ValueKind!=JsonValueKind.Object||effect.GetProperty("engineCount").GetInt32()!=drives
                 ||effect.GetProperty("visiblePlumes").GetInt32()!=drives||!effect.GetProperty("burning").GetBoolean()

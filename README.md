@@ -13,6 +13,10 @@ while running. Click the update notification to open **Settings → App**. The
 App tab shows the running version, **Check for updates**, and the last result.
 When an update is available, choose **Open release page** and run the installer.
 
+The **1.8.25 update** replaces Razorback in the showcase and holotable with
+the accepted V5 model, including 15 source lights, its registered plume and
+a matching fallback portrait. See [the release notes](Packaging/ReleaseNotes-1.8.25.md).
+
 The **1.8.18 update** adds accepted Medina V4 to the Expanse showcase
 and holotable with 20 source lights, eight registered plumes and a matching
 portrait. Fleet Studio's source bundle uses the same accepted export.

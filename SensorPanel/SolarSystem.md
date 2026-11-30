@@ -137,7 +137,7 @@ normal radial to the Sun and follows the map's actual yaw/tilt during inspection
 The illustrative 1,000 km diameter uses the uniform AU conversion in true scale.
 Neither that fictional dimension nor the landmark's direction is NASA data.
 No restricted Sketchfab model is bundled.
-Razorback v2 remains in the ship strip and holotable, independently of navigation.
+Razorback V5 appears in the ship strip and holotable independently of navigation.
 
 ## Build and evidence
 

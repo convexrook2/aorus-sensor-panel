@@ -45,19 +45,14 @@ not official production meshes. No custom ship designs or fleet charts included.
 This independent FAN MADE project is not affiliated with The Expanse,
 its creators, GIGABYTE, AORUS or the model artist.
 
-Razorback v2 - owner-supplied model, used at the owner's request.
-Source: Assets/Models/Source/Razorback_Blueprint_v2.glb
-SHA-256: e943a21e54606b991ffc76c98444414debc5905b58a5dd61e5019fbf469dbae3
-Revision of the owner's Razorback_Digital_Model_v1.zip, using the existing
-orthographic sheet by Ryan Begemann / Mallacore (ship credit Chris Kuhn) for
-visible proportions. Hidden machinery is approximate. Source textures preserved.
-The Sketchfab model was viewed as a visual reference only; no mesh or texture
-was downloaded or extracted from it. No third-party open licence is assigned
-to the owner-supplied mesh. Rights in the depicted fictional ship remain with
-their respective owners.
-Conversion: native static WPF mesh, uniform display normalization, original UVs,
-normals and base colours; optional FX glow omitted for the idle view. All 61,020
-remaining triangles retained. WPF lighting approximates the GLB's PBR materials.
+Razorback V5 adapts Lionel Savoca's Razorback print model and paint assignments.
+https://www.printables.com/model/478518-razorback-from-the-expanse-tv-show-130-scale-adapt
+Model adaptation licensed under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+X890 assembled the printed parts, reduced redundant faces, converted the paint
+to PBR finishes, and added 15 lights and one registered exhaust plume.
+The editable source is Assets/Models/Source/Razorback-v5/Razorback-v5.blend.
+GLB SHA-256: e9f760f2cefe8d2cbe95e201da01713d851213bc53349dcd5a8889191167aa47
 
 ORIGINAL REFERENCE-GUIDED FLEET MODELS
 Tynan, Morrigan, Canterbury, Knight, Anubis, Nauvoo, Behemoth, Medina,
@@ -138,9 +133,6 @@ Study source SHA256: 092f61042bf558f20f35ea6abfe6f337a2587ecdc7c2e8361d3cffb19b7
 Guanshiyin: Guanshiyin / V05 reference pass v11
 Authored reconstruction after Lee Fitzgerald / North Front V05; original generated running-horse mural and typeset name plaque.
 Study source SHA256: 6c01a52e3cc53412eb3d7f4344b6cf0a4029609b2e2e6f18a061fe4548f5ace4
-Razorback: Razorback / owner v2
-Owner-supplied model, revised for this project against the existing blueprint; reference Ryan Begemann / Mallacore.
-Study source SHA256: e943a21e54606b991ffc76c98444414debc5905b58a5dd61e5019fbf469dbae3
 Prepared with tools/Prepare-FleetNative.py; original full study files preserved. Native WPF uses base colour and geometric normals, with a 150000 triangle budget. PBR normal/ORM maps remain in the study viewer. Artist reference images are not included in native packages. Agatha King is now an independently painted resource, not a Truman alias.
 
 Donnager v2 finish: Chris Kuhn / owlstraw; CC BY 4.0. Authored finish study from Gautam Singh / Spin VFX production references.

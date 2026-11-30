@@ -1,0 +1,16 @@
+{
+  "accepted": true,
+  "owner": "ROOK",
+  "date": "2026-11-29",
+  "ship": "Razorback",
+  "revision": "V5",
+  "glbSha256": "e9f760f2cefe8d2cbe95e201da01713d851213bc53349dcd5a8889191167aa47",
+  "editableSourceSha256": "d1449148d7c319b5a2dbc5f993e4e0ce5dc80c17e251995e9e775b4ef7909112",
+  "triangles": 1105329,
+  "sourceLights": 15,
+  "plumes": 1,
+  "sourceCreator": "Lionel Savoca",
+  "sourceUrl": "https://www.printables.com/model/478518-razorback-from-the-expanse-tv-show-130-scale-adapt",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "scope": "Replace the previous Razorback in Fleet Studio and Sensor Panel. Preserve all 15 lights and the registered plume."
+}

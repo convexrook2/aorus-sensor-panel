@@ -2,6 +2,7 @@ param(
     [Parameter(Mandatory)][int]$BuildNumber,
     [Parameter(Mandatory)][string]$ExpectedSha,
     [ValidateSet('Review','Publish','Install')][string]$Phase = 'Review',
+    [string]$BrowserArtifacts,
     [string]$JenkinsHome = 'C:\Jenkins\home'
 )
 $ErrorActionPreference = 'Stop'
@@ -17,33 +18,38 @@ New-Item -ItemType Directory -Path $releaseRoot -Force | Out-Null
 Start-Transcript -LiteralPath (Join-Path $releaseRoot 'release-flow.txt') -Append
 try {
     Write-Host "Sensor panel $Phase $version, exact SHA $ExpectedSha, Jenkins X890-CI #$BuildNumber."
-    Write-Host 'Waiting for the authorized Jenkins build; its console is mirrored here. Fleet Studio will not be launched, installed or deployed.'
-    $buildRoot = Join-Path $JenkinsHome "jobs\X890-CI\builds\$BuildNumber"
-    $deadline = [datetime]::UtcNow.AddMinutes(50)
-    $offset = 0
-    while ($true) {
-        $log = Join-Path $buildRoot 'log'
-        if (Test-Path -LiteralPath $log) {
-            $stream = [IO.File]::Open($log,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::ReadWrite)
-            try { $reader = [IO.StreamReader]::new($stream); $content = $reader.ReadToEnd() } finally { $stream.Dispose() }
-            if ($content.Length -gt $offset) { Write-Host $content.Substring($offset); $offset = $content.Length }
-        }
-        $buildFile = Join-Path $buildRoot 'build.xml'
-        if (Test-Path -LiteralPath $buildFile) {
-            # Jenkins uses XML 1.1, which System.Xml does not support. Read only
-            # its plain result element; do not parse or execute the document.
-            $buildText = Get-Content -LiteralPath $buildFile -Raw
-            $resultMatch = [regex]::Match($buildText,'<result>(SUCCESS|FAILURE|ABORTED|UNSTABLE|NOT_BUILT)</result>')
-            if ($resultMatch.Success -and $buildText.Contains('<completed>true</completed>')) {
-                if ($resultMatch.Groups[1].Value -ne 'SUCCESS') { throw "Jenkins #$BuildNumber finished: $($resultMatch.Groups[1].Value). Nothing published or installed." }
-                break
+    if ($BrowserArtifacts) {
+        $archive = (Resolve-Path -LiteralPath $BrowserArtifacts).Path
+        Write-Host 'Using staged artifacts from the completed Jenkins browser run.'
+    } else {
+        Write-Host 'Waiting for the authorized Jenkins build; its console is mirrored here. Fleet Studio will not be launched, installed or deployed.'
+        $buildRoot = Join-Path $JenkinsHome "jobs\X890-CI\builds\$BuildNumber"
+        $deadline = [datetime]::UtcNow.AddMinutes(50)
+        $offset = 0
+        while ($true) {
+            $log = Join-Path $buildRoot 'log'
+            if (Test-Path -LiteralPath $log) {
+                $stream = [IO.File]::Open($log,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::ReadWrite)
+                try { $reader = [IO.StreamReader]::new($stream); $content = $reader.ReadToEnd() } finally { $stream.Dispose() }
+                if ($content.Length -gt $offset) { Write-Host $content.Substring($offset); $offset = $content.Length }
             }
+            $buildFile = Join-Path $buildRoot 'build.xml'
+            if (Test-Path -LiteralPath $buildFile) {
+                # Jenkins uses XML 1.1, which System.Xml does not support here.
+                $buildText = Get-Content -LiteralPath $buildFile -Raw
+                $resultMatch = [regex]::Match($buildText,'<result>(SUCCESS|FAILURE|ABORTED|UNSTABLE|NOT_BUILT)</result>')
+                if ($resultMatch.Success -and $buildText.Contains('<completed>true</completed>')) {
+                    if ($resultMatch.Groups[1].Value -ne 'SUCCESS') { throw "Jenkins #$BuildNumber finished: $($resultMatch.Groups[1].Value). Nothing published or installed." }
+                    break
+                }
+            }
+            if ([datetime]::UtcNow -gt $deadline) { throw 'Jenkins wait timed out. No publication or installation performed.' }
+            Start-Sleep -Seconds 3
         }
-        if ([datetime]::UtcNow -gt $deadline) { throw 'Jenkins wait timed out. No publication or installation performed.' }
-        Start-Sleep -Seconds 3
+        $archive = Join-Path $buildRoot 'archive\artifacts'
     }
-    $archive = Join-Path $buildRoot 'archive\artifacts'
     $identity = (Get-Content -LiteralPath (Join-Path $archive 'ci\source-identity.txt') -Raw) -split '\r?\n'
+    if ($BrowserArtifacts -and $identity -notcontains "BUILD_NUMBER=$BuildNumber") { throw 'Staged CI artifacts do not belong to the requested build.' }
     foreach ($line in @("EXPECTED_SHA=$ExpectedSha","JENKINS_CHECKOUT_SHA=$ExpectedSha","ACTUAL_CHECKED_OUT_SHA=$ExpectedSha",'RESULT=SUCCESS')) {
         if ($identity -notcontains $line) { throw "CI identity mismatch: $line" }
     }

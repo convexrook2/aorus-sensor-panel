@@ -27,7 +27,7 @@
         "url": "https://kelvintam.artstation.com/projects/v2358E"
       },
       {
-        "label": "Generation Films / exterior pass at 0:54–1:04, docking at 1:51–1:54",
+        "label": "Generation Films / exterior pass at 0:54\u20131:04, docking at 1:51\u20131:54",
         "url": "https://www.youtube.com/watch?v=eZg1ocpLXOE&t=54s"
       },
       {
@@ -54,33 +54,41 @@
   },
   {
     "id": "Razorback",
-    "title": "Razorback / owner v2",
-    "credit": "Owner-supplied model, revised for this project against the existing blueprint; reference Ryan Begemann / Mallacore.",
-    "note": "Retained owner v2 geometry and paint. New rendering review only; this pass has not rebuilt its shape or established absolute dimensions.",
-    "referenceUrl": "https://rjb-mallacore.artstation.com/projects/o2QJBq",
-    "triangles": 61116,
-    "materials": 15,
-    "images": 2,
+    "title": "Razorback / accepted V5",
+    "credit": "Lionel Savoca / Printables 478518 / CC BY-SA 4.0 \u00b7 X890 adaptation of the geometry and paint assignments.",
+    "note": "Assembled print geometry, original livery layout, PBR finishes, a side service hatch, 15 authored lights and one registered drive plume.",
+    "referenceUrl": "https://www.printables.com/model/478518-razorback-from-the-expanse-tv-show-130-scale-adapt",
+    "sourceUrl": "https://www.printables.com/model/478518-razorback-from-the-expanse-tv-show-130-scale-adapt",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "triangles": 1105329,
+    "materials": 10,
+    "images": 0,
     "maps": {
-      "colour": 2,
+      "colour": 0,
       "normal": 0,
       "occlusion": 0,
       "metalRough": 0,
       "emissive": 0
     },
-    "model": "models/Razorback.glb.gz",
-    "sha256": "e943a21e54606b991ffc76c98444414debc5905b58a5dd61e5019fbf469dbae3",
-    "sourceBytes": 3996092,
-    "compressedBytes": 2769209,
-    "compression": "gzip-lossless",
-    "compressedSha256": "e7e92b3c0e8648c6ef69f654c87b6d75a2d7478975f2bec6f821f9ea304abeaf",
     "renderMaps": {
-      "colour": 2,
+      "colour": 0,
       "normal": 0,
       "occlusion": 0,
       "metalRough": 0,
       "emissive": 0
-    }
+    },
+    "sha256": "e9f760f2cefe8d2cbe95e201da01713d851213bc53349dcd5a8889191167aa47",
+    "sourceBytes": 14391452,
+    "compressedBytes": 8297545,
+    "compressedSha256": "402fbbd042cbdc6d387f6ab79a3a96d3a88c8e96787782174768aebc1b923aa1",
+    "compression": "gzip-lossless",
+    "lights": 15,
+    "sourceLights": 15,
+    "lightUnitScale": 0.0014641288433382138,
+    "editableSource": "Assets/Models/Source/Razorback-v5/Razorback-v5.blend",
+    "adoption": "ROOK accepted V5 for Fleet Studio and Sensor Panel on 2026-11-29.",
+    "model": "models/Razorback.glb.gz",
+    "sourceId": "Razorback"
   },
   {
     "id": "BashiBazouk",

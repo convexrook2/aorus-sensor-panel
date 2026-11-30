@@ -202,11 +202,12 @@
     "modelSha256": "df080b0037ceb485ad4c8005e63c1a4b471171c60bf276ae3ea8ef365cce6d78"
   },
   "Razorback": {
+    "modelSha256": "e9f760f2cefe8d2cbe95e201da01713d851213bc53349dcd5a8889191167aa47",
     "engines": [
       {
         "position": [
           0,
-          -8.94,
+          -7.721017202692596,
           0
         ],
         "direction": [
@@ -214,13 +215,12 @@
           -1,
           0
         ],
-        "radius": 0.92,
+        "radius": 1.2601346297681377,
         "length": 3.614200019836426,
-        "basis": "Existing source-model drive component: FX__drive glow (hide for engine off)",
+        "basis": "Registered at the measured STL bell outlet on the negative Y axis.",
         "addCore": false
       }
-    ],
-    "finish": "Preview effects follow existing geometry; incomplete rough models remain labelled as studies"
+    ]
   },
   "BashiBazouk": {
     "engines": [

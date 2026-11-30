@@ -59,7 +59,7 @@ function New-Fixture([string]$Name) {
     $sha='a'*40
     Set-Content -LiteralPath (Join-Path $build 'build.xml') -Value '<build><result>SUCCESS</result><completed>true</completed></build>'
     Set-Content -LiteralPath (Join-Path $build 'log') -Value 'Isolated CI fixture; not a real Jenkins build.'
-    Set-Content -LiteralPath (Join-Path $archive 'ci\source-identity.txt') -Value @("EXPECTED_SHA=$sha","JENKINS_CHECKOUT_SHA=$sha","ACTUAL_CHECKED_OUT_SHA=$sha",'RESULT=SUCCESS')
+    Set-Content -LiteralPath (Join-Path $archive 'ci\source-identity.txt') -Value @('BUILD_NUMBER=1',"EXPECTED_SHA=$sha","JENKINS_CHECKOUT_SHA=$sha","ACTUAL_CHECKED_OUT_SHA=$sha",'RESULT=SUCCESS')
     Set-Content -LiteralPath (Join-Path $archive 'installer\AORUS-Sensor-Panel-FAN-MADE-Setup.exe') -Value 'INERT TEST BYTES; NEVER EXECUTE'
     $digest=(Get-FileHash -LiteralPath (Join-Path $archive 'installer\AORUS-Sensor-Panel-FAN-MADE-Setup.exe')).Hash
     $manifest=[ordered]@{Version='1.8.11';SourceHead=$sha;SourceStatus=@();InstallerSHA256=$digest;Files=@([ordered]@{Path='SensorPanel.exe';SHA256=$digest})}
@@ -97,6 +97,17 @@ try {
         $m=Get-Content -LiteralPath $path -Raw | ConvertFrom-Json;$m.SourceHead='b'*40;$m | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $path
         Expect-Failure {Invoke-Fixture} 'source/version'
         Assert-True ($global:releaseFixture.GitHubCalls -eq 0) 'Bad source contacted GitHub.'
+    }
+    Case 'browser-artifacts-check-build-number' {
+        $scriptPath=Join-Path $global:releaseFixture.Root 'tools\Complete-SensorRelease.ps1'
+        $argsForReview=@{
+            BuildNumber=1;ExpectedSha=$global:releaseFixture.Sha;BrowserArtifacts=$global:releaseFixture.Archive
+            JenkinsHome=(Join-Path $global:releaseFixture.Root 'offline')
+        }
+        & $scriptPath @argsForReview
+        $argsForReview.BuildNumber=2
+        Expect-Failure { & $scriptPath @argsForReview } 'do not belong to the requested build'
+        Assert-True ($global:releaseFixture.GitHubCalls -eq 0) 'Offline browser-artifact review contacted GitHub.'
     }
     Case 'tampered-installer' {
         Add-Content -LiteralPath (Join-Path $global:releaseFixture.Archive 'installer\AORUS-Sensor-Panel-FAN-MADE-Setup.exe') -Value 'changed'

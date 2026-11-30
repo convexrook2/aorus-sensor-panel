@@ -1,0 +1,21 @@
+{
+  "modelSha256": "e9f760f2cefe8d2cbe95e201da01713d851213bc53349dcd5a8889191167aa47",
+  "engines": [
+    {
+      "position": [
+        0,
+        -7.721017202692596,
+        0
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "radius": 1.2601346297681377,
+      "length": 3.614200019836426,
+      "basis": "Registered at the measured STL bell outlet on the negative Y axis.",
+      "addCore": false
+    }
+  ]
+}

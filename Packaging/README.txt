@@ -1,5 +1,5 @@
 AORUS SENSOR PANEL — FAN MADE
-Version 1.8.24 | Windows x64
+Version 1.8.25 | Windows x64
 
 An independent sensor dashboard for dedicated Windows displays, with AORUS-
 inspired themes, Expanse-inspired ship consoles and schematic Sol navigation.
@@ -122,6 +122,11 @@ GPU viewport. Click the ship portrait or press H to open its holotable. Drag
 to orbit, scroll or pinch to zoom, choose RESET VIEW to reset and CLOSE or
 Escape to return to the portrait. Portrait and holotable retain the same
 complete model, embedded texture maps and source hash.
+
+Razorback V5 uses 15 source lights and one plume. Its model is an adaptation
+of Lionel Savoca's Razorback under CC BY-SA 4.0. The editable Blender file
+and lossless GLB are available under the same licence at
+https://github.com/convexrook2/aorus-sensor-panel/tree/v1.8.25/Assets/Models/Source/Razorback-v5
 
 Agatha King gains six illuminated drive throats; Pella gains thin layered
 armour over its smooth dark finish and recessed backing. These are credited

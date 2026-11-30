@@ -8,7 +8,7 @@ internal sealed record ShipProfile(string Id, string Name, string Faction, strin
         new("Donnager", "MCRN DONNAGER", "MCRN", "BATTLESHIP", "TACTICAL ENGINEERING", "Ryan Begemann"),
         new("AgathaKing", "UNN AGATHA KING", "UNN", "TRUMAN CLASS", "FLEET ENGINEERING", "mohamedhussien"),
         new("Tynan", "OPAS TYNAN", "OPA", "SALVAGE SHIP", "SALVAGE ENGINEERING", "Frank Yang"),
-        new("Razorback", "RAZORBACK", "RACE", "PINNACE", "PERFORMANCE TELEMETRY", "Ryan Begemann"),
+        new("Razorback", "RAZORBACK", "RACE", "PINNACE", "PERFORMANCE TELEMETRY", "Lionel Savoca / CC BY-SA 4.0 · adapted"),
         new("Morrigan", "MCRN MORRIGAN", "MCRN", "PATROL DESTROYER", "PATROL ENGINEERING", "Ryan Begemann"),
         new("Dropship", "MCRN DROPSHIP", "MCRN", "DROPSHIP", "LANDING ENGINEERING", "Ryan Begemann"),
         new("Epstein", "EPSTEIN'S YACHT", "MARS", "YACHT", "DRIVE ENGINEERING", "Chris Kuhn / owlstraw"),

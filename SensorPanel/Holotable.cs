@@ -185,7 +185,7 @@ internal sealed class Holotable : Grid
         "Medina"=>"RINGBUILDER / PRINTABLES · X890 ADAPTATION",
         "Arboghast"=>"X890 RECONSTRUCTION / CHRIS DANELON REFERENCES",
         "Knight"=>"SYFY / VOODOO · CC BY 4.0 · X890 ADAPTATION",
-        "Razorback"=>"OWNER-SUPPLIED V2","Rocinante"=>"MARTIN TAICHL / CC BY 4.0",
+        "Razorback"=>"LIONEL SAVOCA / CC BY-SA 4.0","Rocinante"=>"MARTIN TAICHL / CC BY 4.0",
         "Truman" or "AgathaKing"=>"MOHAMEDHUSSIEN",
         "Pella"=>"MARTIN TAICHL / CC BY 4.0 · ADAPTED",
         "Scirocco"=>"CG / PRINTABLES 477957 / CC BY 4.0 · ADAPTED",

@@ -160,6 +160,10 @@ Pella and Guanshiyin v11 and all unrelated work.
 `tools/Complete-SensorRelease.ps1` now defaults to `Review`, with mandatory full
 `ExpectedSha` and CI `BuildNumber` inputs. Version is read from that commit.
 Review checks/stages CI artifacts without GitHub or installed-product actions.
+After the exact-SHA Jenkins run is green in the Codex browser, pass
+`-BrowserArtifacts <path>` to use the downloaded artifact directory with
+`ci/source-identity.txt` and `installer/`. This route verifies the browser
+run's build number and SHA locally.
 Explicit `Publish` verifies the public release/download and returns without
 installing; draft notes are rejected. Explicit `Install` verifies that existing
 release and then performs the authorized upgrade without publishing. Each phase
